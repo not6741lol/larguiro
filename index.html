@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Limpia la Casa de Larguiro</title>
+  <meta name="description" content="Limpia la Casa de Larguiro: un juego pixel art de limpieza con niveles, mejoras, objetos perdidos y una mancha jefe.">
+  <meta name="theme-color" content="#102a2c">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app" class="app" data-screen="title">
+    <div class="bg-decor" aria-hidden="true"></div>
+
+    <!-- ================= PORTADA ================= -->
+    <section id="screen-title" class="screen screen-title is-active" aria-label="Pantalla de inicio">
+      <button class="icon-btn sound-btn" id="title-sound" type="button" aria-label="Activar o silenciar sonido" title="Sonido">
+        <svg class="ico-sound-on" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M2 6h2v4H2zM4 5h2v6H4zM6 3h2v10H6zM10 5h1v6h-1zM11 3h1v2h-1zM11 11h1v2h-1zM12 6h1v4h-1z"/></svg>
+        <svg class="ico-sound-off" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 6h2v4H2zM4 5h2v6H4zM6 3h2v10H6z"/><path d="M10 5l4 4M14 5l-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+
+      <div class="title-wrap">
+        <div class="title-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Aventura de limpieza pixelada</p>
+          <h1 class="logo" aria-label="Limpia la casa de Larguiro">
+            <span class="logo-small">LIMPIA LA CASA DE</span>
+            <span class="logo-big">LARGUIRO</span>
+          </h1>
+          <p class="tagline">Larguiro ha dado tantas fiestas que ya no ve el suelo de su casa. Coge el cepillo, friega habitación a habitación y devuélvele su hogar... ¡píxel a píxel!</p>
+          <div class="title-actions">
+            <button class="btn btn-primary btn-big" id="btn-play" type="button"><span class="btn-icon" aria-hidden="true">▶</span><span id="btn-play-label">JUGAR</span></button>
+            <button class="btn btn-secondary" id="btn-title-map" type="button">MAPA</button>
+            <button class="btn btn-ghost" id="btn-title-shop" type="button">TIENDA</button>
+            <button class="btn btn-ghost" id="btn-title-help" type="button">CÓMO JUGAR</button>
+          </div>
+          <div class="title-progress" id="title-progress"></div>
+        </div>
+
+        <div class="title-art">
+          <div class="art-frame">
+            <canvas id="hero-canvas" width="480" height="270" aria-label="Larguiro sostiene un cepillo en su salón lleno de pelusas"></canvas>
+            <div class="speech-bubble hero-bubble">¡Ayúdame a limpiar, porfa!</div>
+            <div class="art-plaque">CASA DE LARGUIRO · SALÓN</div>
+          </div>
+          <div class="title-sticker sticker-one" aria-hidden="true">100% PIXEL ART</div>
+          <div class="title-sticker sticker-two" aria-hidden="true">7 HABITACIONES</div>
+        </div>
+      </div>
+      <footer class="title-footer">Hecho con píxeles, jabón y mucho cariño · Juega con el ratón, el dedo o el teclado</footer>
+    </section>
+
+    <!-- ================= MAPA ================= -->
+    <section id="screen-map" class="screen screen-map" aria-label="Mapa de la casa">
+      <header class="map-top">
+        <button class="btn btn-small btn-ghost" id="btn-map-home" type="button">◀ INICIO</button>
+        <div class="map-brand" aria-hidden="true"><span class="map-brand-small">CASA DE</span><span class="map-brand-big">LARGUIRO</span></div>
+        <div class="map-top-actions">
+          <div class="coin-pill" title="Monedas"><span class="coin-icon" aria-hidden="true"></span><span id="map-coins">0</span></div>
+          <button class="icon-btn sound-btn" id="map-sound" type="button" aria-label="Activar o silenciar sonido" title="Sonido">
+            <svg class="ico-sound-on" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M2 6h2v4H2zM4 5h2v6H4zM6 3h2v10H6zM10 5h1v6h-1zM11 3h1v2h-1zM11 11h1v2h-1zM12 6h1v4h-1z"/></svg>
+            <svg class="ico-sound-off" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 6h2v4H2zM4 5h2v6H4zM6 3h2v10H6z"/><path d="M10 5l4 4M14 5l-4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </button>
+          <button class="btn btn-small btn-primary" id="btn-map-shop" type="button">TIENDA</button>
+        </div>
+      </header>
+
+      <div class="map-wrap">
+        <div class="map-heading">
+          <div>
+            <p class="modal-eyebrow">LA CASA DE LARGUIRO</p>
+            <h2 class="section-title">ELIGE HABITACIÓN</h2>
+            <p class="section-sub" id="map-subtitle">Cada habitación guarda un desastre distinto. ¿Por cuál empezamos?</p>
+          </div>
+          <div class="map-progress-box">
+            <div class="map-progress-label"><span>PROGRESO DE LA CASA</span><span id="map-progress-text">0 / 7</span></div>
+            <div class="pixel-bar"><div id="map-progress-fill" class="pixel-bar-fill pixel-bar-green" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="level-grid" id="level-grid"></div>
+
+        <div class="map-footer">
+          <p>Consigue monedas limpiando y gástalas en la tienda para mejorar tu equipo.</p>
+          <button class="btn btn-small btn-ghost" id="btn-map-help" type="button">CÓMO JUGAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTIDA ================= -->
+    <section id="screen-game" class="screen screen-game" aria-label="Partida">
+      <div class="game-wrap">
+        <header class="game-hud">
+          <div class="hud-room">
+            <span class="hud-room-num" id="hud-level-num">01</span>
+            <div>
+              <div class="hud-room-name" id="hud-level-name">EL SALÓN</div>
+              <div class="hud-room-sub" id="hud-level-sub">Habitación 1 de 7</div>
+            </div>
+          </div>
+          <div class="hud-progress">
+            <div class="hud-progress-top"><span>LIMPIEZA</span><span id="hud-percent">0%</span></div>
+            <div class="pixel-bar pixel-bar-big"><div class="pixel-bar-fill pixel-bar-green" id="hud-progress-fill" style="width:0%"></div></div>
+          </div>
+          <div class="hud-stats">
+            <div class="hud-stat"><span class="hud-stat-label">TIEMPO</span><span class="hud-stat-value" id="hud-time">0:00</span></div>
+            <div class="hud-stat"><span class="hud-stat-label">META</span><span class="hud-stat-value" id="hud-par">0:35</span></div>
+            <div class="hud-stat hud-coins"><span class="hud-stat-label">MONEDAS</span><span class="hud-stat-value"><span class="coin-icon coin-icon-small" aria-hidden="true"></span><span id="hud-coins">0</span></span></div>
+            <button class="icon-btn pause-btn" id="btn-pause" type="button" aria-label="Pausa" title="Pausa (Esc)">
+              <span class="pause-glyph" aria-hidden="true"><i></i><i></i></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="game-layout">
+          <div class="stage-column">
+            <div class="stage-shell" id="stage-shell">
+              <canvas id="game-canvas" width="480" height="270" aria-label="Habitación de Larguiro para limpiar"></canvas>
+              <div class="stage-hint" id="stage-hint"><span class="mouse-glyph" aria-hidden="true"></span> MANTÉN PULSADO Y ARRASTRA PARA FREGAR</div>
+            </div>
+            <div class="stage-caption">
+              <span id="stage-caption-tool">CEPILLO · Radio 14 px · Potencia x1.00</span>
+              <span class="stage-caption-right">Los objetos que brillan se pueden recoger</span>
+            </div>
+          </div>
+
+          <aside class="sidebar">
+            <div class="side-card side-talk">
+              <div class="portrait-frame">
+                <canvas id="portrait-canvas" width="96" height="96" aria-label="Retrato de Larguiro"></canvas>
+                <span class="portrait-name">LARGUIRO</span>
+              </div>
+              <div class="talk-bubble" id="talk-bubble" aria-live="polite">¡Bienvenido! Mantén pulsado y arrastra para fregar.</div>
+            </div>
+
+            <div class="side-card side-objectives">
+              <h3 class="side-title">OBJETIVOS</h3>
+              <div class="objective-row">
+                <span class="obj-ico obj-broom" aria-hidden="true"></span>
+                <div class="obj-text"><div class="obj-name">Deja la habitación reluciente</div><div class="obj-sub" id="obj-clean-sub">0% de 100%</div></div>
+                <span class="obj-check" id="obj-clean-check" aria-hidden="true">…</span>
+              </div>
+              <div class="objective-row">
+                <span class="obj-ico obj-star" aria-hidden="true">★</span>
+                <div class="obj-text"><div class="obj-name">Recoge objetos perdidos</div><div class="obj-sub" id="obj-items-sub">0 / 3</div></div>
+                <span class="obj-check" id="obj-items-check" aria-hidden="true">…</span>
+              </div>
+              <div class="boss-box" id="boss-box" hidden>
+                <div class="boss-top"><span>MANCHA JEFE</span><span id="boss-percent">0%</span></div>
+                <div class="pixel-bar pixel-bar-purple"><div class="pixel-bar-fill pixel-bar-boss" id="boss-fill" style="width:0%"></div></div>
+                <div class="boss-sub">La Mancha Suprema · friega hasta desintegrarla</div>
+              </div>
+            </div>
+
+            <div class="side-card side-kit">
+              <h3 class="side-title">TU EQUIPO</h3>
+              <div class="kit-grid" id="kit-grid"></div>
+            </div>
+
+            <button class="btn btn-hint" id="btn-hint" type="button"><span class="hint-spark" aria-hidden="true">✦</span><span id="btn-hint-label">PISTA (H)</span></button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= TIENDA ================= -->
+  <div class="modal" id="modal-shop" hidden role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="modal-card shop-card">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">GÁSTATE LAS MONEDAS</p>
+          <h2 class="modal-title" id="shop-title">TIENDA DE LARGUIRO</h2>
+        </div>
+        <div class="coin-pill coin-pill-big" title="Monedas"><span class="coin-icon" aria-hidden="true"></span><span id="shop-coins">0</span></div>
+      </div>
+      <p class="shop-sub">Mejora tu equipo para limpiar más rápido. Las mejoras se aplican en la siguiente habitación que empieces.</p>
+      <div class="shop-grid" id="shop-grid"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-shop-close" type="button">VOLVER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAUSA ================= -->
+  <div class="modal" id="modal-pause" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-card pause-card">
+      <p class="modal-eyebrow">TÓMATE UN RESPIRO</p>
+      <h2 class="modal-title" id="pause-title">PAUSA</h2>
+      <p class="pause-text">Larguiro te espera. La suciedad no se va a limpiar sola... aunque el Limpia-bot algo hará.</p>
+      <div class="pause-actions">
+        <button class="btn btn-primary" id="btn-resume" type="button">REANUDAR</button>
+        <button class="btn btn-secondary" id="btn-restart" type="button">REINICIAR</button>
+        <button class="btn btn-ghost" id="btn-quit" type="button">SALIR AL MAPA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COMPLETADO ================= -->
+  <div class="modal" id="modal-complete" hidden role="dialog" aria-modal="true" aria-labelledby="complete-title">
+    <div class="modal-card complete-card">
+      <p class="modal-eyebrow" id="complete-eyebrow">HABITACIÓN LIMPIA</p>
+      <h2 class="modal-title" id="complete-title">¡EL SALÓN RELUCE!</h2>
+      <div class="complete-stars" id="complete-stars" aria-label="Estrellas conseguidas"></div>
+      <p class="complete-quote" id="complete-quote">— Larguiro</p>
+      <div class="complete-stats">
+        <div class="result-row"><span>Limpieza</span><strong>100%</strong></div>
+        <div class="result-row"><span>Tiempo</span><strong id="result-time">0:00</strong></div>
+        <div class="result-row"><span>Objetos perdidos</span><strong id="result-items">0 / 3</strong></div>
+        <div class="result-row"><span>Estrellas</span><strong id="result-stars">1 / 3</strong></div>
+        <div class="result-row result-total"><span>Monedas ganadas</span><strong><span class="coin-icon coin-icon-small" aria-hidden="true"></span> +<span id="result-coins">0</span></strong></div>
+        <div class="result-note" id="result-note"></div>
+      </div>
+      <div class="complete-actions">
+        <button class="btn btn-primary btn-big" id="btn-next" type="button">SIGUIENTE HABITACIÓN ▶</button>
+        <div class="complete-actions-row">
+          <button class="btn btn-secondary" id="btn-complete-shop" type="button">TIENDA</button>
+          <button class="btn btn-ghost" id="btn-complete-retry" type="button">REPETIR</button>
+          <button class="btn btn-ghost" id="btn-complete-map" type="button">MAPA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AYUDA ================= -->
+  <div class="modal" id="modal-help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card help-card">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">MANUAL DE LIMPIEZA</p>
+          <h2 class="modal-title" id="help-title">CÓMO JUGAR</h2>
+        </div>
+        <button class="icon-btn close-x" id="btn-help-close" type="button" aria-label="Cerrar ayuda">✕</button>
+      </div>
+      <div class="help-grid">
+        <div class="help-item"><span class="help-num">1</span><h3>Friega</h3><p>Mantén pulsado el botón (o el dedo) y arrastra por la suciedad. Las manchas de grasa, tinta y la mancha jefe necesitan más tiempo.</p></div>
+        <div class="help-item"><span class="help-num">2</span><h3>Recoge</h3><p>Los objetos perdidos brillan. Tócalos para ganar monedas extra antes de terminar la habitación.</p></div>
+        <div class="help-item"><span class="help-num">3</span><h3>Mejora</h3><p>Con las monedas compra mejoras: cepillo más grande, jabón potente, un robot que friega solo y más propinas.</p></div>
+        <div class="help-item"><span class="help-num">4</span><h3>Puntúa</h3><p>Termina dentro del tiempo meta para lograr 3 estrellas. Si te atascas, pulsa PISTA (o la tecla H) para ver dónde queda suciedad.</p></div>
+      </div>
+      <div class="help-keys">
+        <span><kbd>H</kbd> Pista</span>
+        <span><kbd>Esc</kbd> Pausa</span>
+        <span><kbd>P</kbd> Pausa</span>
+        <span><kbd>Ratón</kbd> / <kbd>Dedo</kbd> Limpiar</span>
+      </div>
+      <div class="help-actions">
+        <button class="btn btn-danger-ghost btn-small" id="btn-reset" type="button">BORRAR MI PARTIDA</button>
+        <button class="btn btn-primary" id="btn-help-ok" type="button">¡ENTENDIDO!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-box">Larguiro necesita JavaScript para que puedas ayudarle a limpiar. Actívalo y recarga la página.</div>
+  </noscript>
+
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
