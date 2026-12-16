@@ -55,24 +55,6 @@ python -m http.server 8000
 
 Y entra en `http://localhost:8000`. En GitHub Pages funciona directamente, sin configuración extra.
 
-## 🌐 Publicarlo en GitHub Pages
-
-1. Crea un repositorio nuevo en GitHub (por ejemplo `limpia-la-casa-de-larguiro`).
-2. Sube **todo el contenido de esta carpeta** a la raíz del repositorio (la rama `main`), de modo que `index.html` quede en la raíz:
-   ```bash
-   git init
-   git add .
-   git commit -m "Limpia la Casa de Larguiro"
-   git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/limpia-la-casa-de-larguiro.git
-   git push -u origin main
-   ```
-3. En GitHub ve a **Settings → Pages**.
-4. En **Build and deployment** elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`. Guarda.
-5. En un par de minutos el juego estará en:
-   `https://TU-USUARIO.github.io/limpia-la-casa-de-larguiro/`
-
-No hace falta cambiar rutas: todos los recursos (CSS, JS, fuentes, favicon) usan rutas relativas. El archivo `.nojekyll` evita que GitHub Pages procese la carpeta con Jekyll.
 
 ## 📁 Estructura del proyecto
 
